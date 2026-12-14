@@ -1,7 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
-import node from '@astrojs/node';
+import netlify from '@astrojs/netlify';
 import tailwindcss from '@tailwindcss/vite';
 import { fileURLToPath } from 'node:url';
 
@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 export default defineConfig({
   output: 'server',
   devToolbar: { enabled: false },
-  adapter: node({ mode: 'standalone' }),
+  adapter: netlify(),
   integrations: [react()],
   vite: {
     plugins: [tailwindcss()],
