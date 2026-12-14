@@ -37,3 +37,6 @@ service-account.json
 
 # tests
 coverage/
+
+# Artefactos de build del adaptador @astrojs/netlify
+.netlify/
