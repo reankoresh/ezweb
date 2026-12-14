@@ -1,0 +1,433 @@
+@import "tailwindcss";
+
+/* Modo oscuro manual por clase `.dark` en <html> */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ==========================================================================
+   ezweb — Design system inspirado en Framo (Okler)
+   Fuentes: Poppins · JetBrains Mono
+   Paleta base + paleta pastel del dashboard
+   ========================================================================== */
+
+@theme {
+  /* Tipografía */
+  --font-sans:
+    "Poppins", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  --font-heading:
+    "Poppins", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  --font-serif:
+    "Poppins", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  --font-mono:
+    "JetBrains Mono", ui-monospace, "SFMono-Regular", "Cascadia Code", Menlo,
+    Consolas, monospace;
+  --font-tertiary:
+    "Poppins", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Marca — primario azul (#3452ff) */
+  --color-brand-50: #eef1ff;
+  --color-brand-100: #e0e6ff;
+  --color-brand-200: #c7d2ff;
+  --color-brand-300: #a3b3ff;
+  --color-brand-400: #7d8fff;
+  --color-brand-500: #5468ff;
+  --color-brand-600: #3452ff;
+  --color-brand-700: #2940e0;
+  --color-brand-800: #2234b3;
+  --color-brand-900: #1d2b8c;
+  --color-brand-950: #121a57;
+
+  /* Acento — rojo (#ff3d5c) */
+  --color-accent-300: #ffa3b0;
+  --color-accent-400: #ff6b81;
+  --color-accent-500: #ff3d5c;
+  --color-accent-600: #e62e4a;
+  --color-accent-700: #bf2440;
+
+  /* Terciario — violeta (#864ffe) */
+  --color-tertiary-300: #c4a3ff;
+  --color-tertiary-400: #a97dff;
+  --color-tertiary-500: #864ffe;
+  --color-tertiary-600: #6f3ae0;
+  --color-tertiary-700: #5e2ebf;
+
+  /* Secundario — azul marino (#0F4C81) */
+  --color-navy-600: #0f4c81;
+
+  /* Neutros / superficie */
+  --color-ink: #232323;
+  --color-ink-soft: #475569;
+  --color-ink-muted: #94a3b8;
+  --color-surface: #ffffff;
+  --color-surface-soft: #f8fafc;
+  --color-surface-muted: #f1f5f9;
+  --color-line: #e2e8f0;
+  --color-line-soft: #f1f5f9;
+
+  /* Paleta pastel del dashboard (Pillio-style) */
+  --color-pastel-lavender: #e0e7ff;
+  --color-pastel-blue: #dbeafe;
+  --color-pastel-pink: #fce7f3;
+  --color-pastel-mint: #d1fae5;
+  --color-dash-bg: #f4f3f8;
+  --color-dash-ink: #352b38;
+  --color-dash-gray: #7e808c;
+  --color-dash-lavender: #dad8f9;
+
+  /* Tokens estilo shadcn usados por el footer */
+  --color-background: #ffffff;
+  --color-foreground: #232323;
+  --color-muted: #f1f5f9;
+  --color-muted-foreground: #64748b;
+  --color-primary: #3452ff;
+  --color-primary-foreground: #ffffff;
+  --color-border: #e2e8f0;
+  --color-ring: #3452ff;
+  --color-destructive: #ff3d5c;
+  --color-chart-2: #22c55e;
+  --color-chart-4: #fbbf24;
+}
+
+:root {
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-soft: #f8fafc;
+  --surface-muted: #f1f5f9;
+  --text: #232323;
+  --text-soft: #475569;
+  --text-muted: #94a3b8;
+  --border: #e2e8f0;
+  --border-soft: #f1f5f9;
+}
+
+.dark {
+  --bg: #0b0d12;
+  --surface: #12141c;
+  --surface-soft: #0f1118;
+  --surface-muted: #161a24;
+  --text: #e5e7eb;
+  --text-soft: #9ca3af;
+  --text-muted: #64748b;
+  --border: #232633;
+  --border-soft: #1b1e29;
+}
+
+/* Footer oscuro estilo Alder: reasigna los tokens shadcn dentro del footer */
+.footer-dark {
+  --color-background: #0a0a0b;
+  --color-foreground: #f4f4f5;
+  --color-muted: #18181b;
+  --color-muted-foreground: #a1a1aa;
+  --color-primary: #ffffff;
+  --color-primary-foreground: #0a0a0b;
+  --color-border: #27272a;
+  --color-ring: #ffffff;
+  --color-destructive: #ff5c5c;
+  --color-chart-2: #22c55e;
+  --color-chart-4: #fbbf24;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  @apply font-sans antialiased;
+  color: var(--text);
+  background-color: var(--bg);
+  font-size: 1rem;
+  line-height: 1.7;
+  text-rendering: optimizeLegibility;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+::selection {
+  background-color: #dbe3ff;
+  color: #121a57;
+}
+
+.dark ::selection {
+  background-color: #3452ff;
+  color: #ffffff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brand-600);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Utilidades reutilizables */
+@layer components {
+  .container-site {
+    @apply mx-auto w-full max-w-[1536px] px-4 sm:px-6 lg:px-8;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold transition focus:outline-none disabled:cursor-not-allowed disabled:opacity-60 bg-brand-600 text-white shadow-sm hover:bg-brand-700 active:bg-brand-800;
+    letter-spacing: 0.01em;
+  }
+
+  .btn-dark {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-[#1b1b1f] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-black focus:outline-none disabled:cursor-not-allowed disabled:opacity-60 dark:bg-white dark:text-[#1b1b1f] dark:hover:bg-slate-200;
+    letter-spacing: 0.01em;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold transition focus:outline-none disabled:cursor-not-allowed disabled:opacity-60 border bg-white text-ink shadow-sm hover:bg-surface-soft;
+    border-color: var(--border);
+    letter-spacing: 0.01em;
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold transition focus:outline-none disabled:cursor-not-allowed disabled:opacity-60 bg-accent-500 text-white shadow-sm hover:bg-accent-600;
+    letter-spacing: 0.01em;
+  }
+
+  .input {
+    @apply block w-full rounded-lg border px-3.5 py-2.5 text-sm focus:border-brand-500 focus:ring-2 focus:ring-brand-200;
+    border-color: var(--border);
+    background-color: var(--surface);
+    color: var(--text);
+  }
+
+  .input::placeholder {
+    color: var(--text-muted);
+  }
+
+  .label {
+    @apply mb-1.5 block text-sm font-medium;
+    color: var(--text-soft);
+  }
+
+  .card {
+    @apply rounded-2xl border shadow-sm;
+    border-color: var(--border);
+    background-color: var(--surface);
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium;
+  }
+
+  .eyebrow {
+    @apply font-mono text-[0.7rem] font-medium uppercase tracking-[0.18em] text-brand-600 dark:text-brand-400;
+  }
+}
+
+/* Ajustes de modo oscuro para las clases utilitarias más usadas */
+@layer utilities {
+  .dark .bg-white {
+    background-color: var(--surface);
+  }
+  .dark .bg-slate-50 {
+    background-color: var(--bg);
+  }
+  .dark .bg-slate-100 {
+    background-color: var(--surface-muted);
+  }
+  .dark .bg-slate-200 {
+    background-color: #1f2430;
+  }
+  .dark .text-slate-900 {
+    color: #f1f5f9;
+  }
+  .dark .text-slate-800 {
+    color: #e2e8f0;
+  }
+  .dark .text-slate-700 {
+    color: #cbd5e1;
+  }
+  .dark .text-slate-600 {
+    color: #94a3b8;
+  }
+  .dark .text-slate-500 {
+    color: #94a3b8;
+  }
+  .dark .text-slate-400 {
+    color: #64748b;
+  }
+  .dark .border-slate-200 {
+    border-color: var(--border);
+  }
+  .dark .border-slate-100 {
+    border-color: var(--border-soft);
+  }
+  .dark .border-slate-300 {
+    border-color: #2a2e3d;
+  }
+  .dark .bg-brand-50 {
+    background-color: #1a1f3d;
+  }
+  .dark .bg-brand-100 {
+    background-color: #232a52;
+  }
+  .dark .text-brand-700 {
+    color: #a5b4fc;
+  }
+  .dark .text-brand-600 {
+    color: #818cf8;
+  }
+  .dark .bg-green-50 {
+    background-color: #052e16;
+  }
+  .dark .bg-red-50 {
+    background-color: #3f1014;
+  }
+  .dark .bg-amber-50 {
+    background-color: #3f2a10;
+  }
+  .dark .bg-green-100 {
+    background-color: #064e2e;
+  }
+  .dark .bg-emerald-100 {
+    background-color: #064e3b;
+  }
+  .dark .text-green-700 {
+    color: #86efac;
+  }
+  .dark .text-green-800 {
+    color: #bbf7d0;
+  }
+  .dark .text-red-700 {
+    color: #fca5a5;
+  }
+  .dark .text-amber-700 {
+    color: #fcd34d;
+  }
+  .dark .text-brand-800 {
+    color: #c7d2ff;
+  }
+  .dark .text-emerald-600 {
+    color: #6ee7b7;
+  }
+  .dark .bg-slate-50\/50 {
+    background-color: var(--bg);
+  }
+  .dark .btn-secondary {
+    background-color: var(--surface);
+    color: var(--text);
+    border-color: var(--border);
+  }
+  .dark .btn-secondary:hover {
+    background-color: var(--surface-muted);
+  }
+}
+
+/* Animaciones sutiles para el sitio público */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Marquee infinito de logos */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation-name: marquee;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+/* Marquee de videos: 3 copias, desplaza exactamente una copia (infinito sin huecos) */
+@keyframes video-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-33.3333%);
+  }
+}
+
+.animate-video-marquee {
+  animation-name: video-marquee;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+/* Visor 3D: sin barra de progreso ni botón de AR */
+model-viewer::part(default-progress-bar) {
+  display: none;
+}
+model-viewer::part(default-ar-button) {
+  display: none;
+}
+
+/* Flotación suave del robot (después del saludo) */
+@keyframes robot-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.robot-float {
+  animation: robot-float 7s ease-in-out infinite;
+}
+
+/* Efecto typewriter de opacidad: cada letra pasa de 30% a 100% */
+.hero-letter {
+  opacity: 0.3;
+  animation: hero-letter-on 0.32s ease forwards;
+  animation-delay: 400ms;
+}
+
+@keyframes hero-letter-on {
+  from {
+    opacity: 0.3;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Respeto por prefers-reduced-motion: desactiva animaciones no esenciales */
+@media (prefers-reduced-motion: reduce) {
+  .animate-float,
+  .animate-marquee,
+  .animate-video-marquee,
+  .robot-float {
+    animation: none;
+  }
+
+  .hero-letter {
+    animation: none;
+    opacity: 1;
+  }
+}

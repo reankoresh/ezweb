@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const sections = [
+  {
+    title: 'Uso del sitio y panel',
+    body: 'El sitio público y el panel interno se usan para gestionar el marketing de tu negocio. El acceso al panel está restringido al equipo interno (admin y editor). Si no tienes cuenta, contacta con un administrador.',
+  },
+  {
+    title: 'Servicios y planes',
+    body: 'Los planes se ajustan a la etapa de tu negocio. Todos incluyen garantía de 30 días: si no ves resultados, continuamos gratis hasta que lo hagan. El plan Empresa se consulta según tu operación.',
+  },
+  {
+    title: 'Integraciones y APIs',
+    body: 'Las integraciones disponibles pueden incluir Meta Graph API, WhatsApp Business API y Google Calendar API. Las credenciales se gestionan de forma segura. Si un servicio externo presenta errores, te informaremos para facilitar su revisión.',
+  },
+  {
+    title: 'Seguridad y roles',
+    body: 'Usamos Supabase Auth (Google OAuth y correo electrónico con contraseña), sesiones gestionadas de forma segura en el servidor (cookies httpOnly) y control de acceso por roles respaldado por políticas RLS en Supabase.',
+  },
+  {
+    title: 'Responsabilidad',
+    body: 'El uso de las API externas está sujeto a las condiciones de sus respectivos proveedores. ezweb no controla su disponibilidad ni los cambios que estos realicen. Nuestro equipo puede orientarte sobre las integraciones incluidas en el servicio.',
+  },
+];
+---
+
+<BaseLayout title="Términos de servicio" description="Términos de uso del sitio y panel de ezweb: acceso, planes, integraciones y seguridad.">
+  <section class="border-b border-slate-200 bg-gradient-to-b from-brand-50 to-white dark:border-slate-800 dark:from-slate-950 dark:to-slate-950">
+    <div class="container-site py-20">
+      <h1 class="max-w-3xl text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl dark:text-white">
+        Términos de servicio
+      </h1>
+      <p class="mt-5 max-w-2xl text-lg text-slate-600 dark:text-slate-400">
+        Las condiciones de uso del sitio y el panel de ezweb.
+      </p>
+    </div>
+  </section>
+
+  <section class="container-site py-16">
+    <div class="mt-10 grid gap-10 md:grid-cols-2">
+      {sections.map((section) => (
+        <article class="border-t border-slate-200 pt-8 dark:border-slate-800">
+          <h2 class="text-lg font-bold tracking-tight text-slate-900 dark:text-white">{section.title}</h2>
+          <p class="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">{section.body}</p>
+        </article>
+      ))}
+    </div>
+
+    <div class="mt-16 border-t border-slate-200 pt-8 dark:border-slate-800">
+      <h2 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">¿Tienes dudas sobre los términos?</h2>
+      <p class="mt-3 text-slate-600 dark:text-slate-400">Escríbenos a hola@ezweb.com y te respondemos en menos de 24 horas hábiles.</p>
+      <a href="/contacto" class="btn-primary mt-6 px-6 py-3 text-base">Escribir</a>
+    </div>
+  </section>
+</BaseLayout>

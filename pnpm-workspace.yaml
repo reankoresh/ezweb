@@ -1,0 +1,14 @@
+# Configuración de pnpm (v11+: los settings viven aquí, no en package.json/.npmrc)
+onlyBuiltDependencies:
+  - esbuild
+  - sharp
+
+# Layout plano de node_modules: compatible con la resolución ESM de Node en Windows.
+nodeLinker: hoisted
+
+# No reinstalar automáticamente antes de ejecutar `pnpm <script>`.
+verifyDepsBeforeRun: false
+
+allowBuilds:
+  esbuild: set this to true or false
+  sharp: set this to true or false

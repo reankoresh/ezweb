@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Pills from '../components/Pills.astro';
+
+const integrations = [
+  {
+    title: 'Meta Graph API (Facebook)',
+    body:
+      'Publicamos y programamos en tu página de Facebook con el Page Access Token y Page ID. Manejo de errores de APIs externas (tokens caducados, límites, red) con mensajes claros.',
+  },
+  {
+    title: 'WhatsApp Business API',
+    body:
+      'Integramos WhatsApp Business para gestionar la atención y el seguimiento de conversaciones. La IA puede ayudar a responder preguntas frecuentes y derivar a una persona las consultas que requieren atención personalizada.',
+  },
+  {
+    title: 'Google Calendar API',
+    body:
+      'Las publicaciones programadas aparecen como eventos en tu Google Calendar (Service Account). Puedes crear/editar desde el panel y ver tu agenda digital completa.',
+  },
+];
+---
+
+<BaseLayout title="Servicios" description="Servicios de marketing e inteligencia artificial para negocios: estrategia, contenido, redes sociales y análisis. Integraciones con Meta, WhatsApp y Google Calendar.">
+  <PageHero
+    title="Servicios de marketing e IA para negocios"
+    description="Soluciones integrales para que tu empresa automatice, potencie y mida su marketing."
+  />
+
+ <Pills />
+
+  <section class="container-site pb-16">
+    <div class="border-t border-slate-200 pt-8 dark:border-slate-800">
+      <h2 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">Integraciones que usamos</h2>
+      <div class="mt-5 grid gap-6 md:grid-cols-3">
+        {integrations.map((integration) => (
+          <article class="border border-slate-200 rounded-lg p-6 dark:border-slate-800">
+            <h3 class="text-sm font-semibold text-slate-900 dark:text-white">{integration.title}</h3>
+            <p class="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">{integration.body}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+
+    <div class="mt-16 grid gap-3 sm:grid-cols-3">
+      <a href="/planes" class="group border border-slate-200 rounded-lg p-4 dark:border-slate-800">
+        <h3 class="text-sm font-semibold text-slate-900 dark:text-white">Ver opciones y cotización</h3>
+        <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">Explora las alternativas disponibles para tu negocio.</p>
+      </a>
+      <a href="/casos" class="group border border-slate-200 rounded-lg p-4 dark:border-slate-800">
+        <h3 class="text-sm font-semibold text-slate-900 dark:text-white">Ver ejemplos por sector</h3>
+        <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">Explora distintos enfoques para retos comunes de negocio.</p>
+      </a>
+      <a href="/faq" class="group border border-slate-200 rounded-lg p-4 dark:border-slate-800">
+        <h3 class="text-sm font-semibold text-slate-900 dark:text-white">Ver preguntas frecuentes</h3>
+        <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">Las dudas más comunes sobre el marketing con IA.</p>
+      </a>
+    </div>
+
+    <div class="mt-16 text-center">
+      <h2 class="text-2xl font-bold tracking-tight text-slate-900">¿Hablamos de tu proyecto?</h2>
+      <p class="mt-3 text-slate-600">Cuéntanos tu objetivo y te proponemos un plan a medida.</p>
+      <a href="/contacto" class="btn-primary mt-6 px-6 py-3 text-base">Solicitar una consulta</a>
+    </div>
+  </section>
+</BaseLayout>

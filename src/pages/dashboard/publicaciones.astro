@@ -1,0 +1,20 @@
+---
+import DashboardLayout from '../../layouts/DashboardLayout.astro';
+import PostsManager from '../../components/react/dashboard/PostsManager';
+import { createServerSupabase, astroCookieSetter } from '../../lib/supabase/server';
+import { listPosts, type PostRow } from '../../lib/db/posts';
+
+let posts: PostRow[] = [];
+let loadError: string | null = null;
+
+try {
+  const supabase = createServerSupabase(Astro.request, astroCookieSetter(Astro.cookies));
+  posts = await listPosts(supabase);
+} catch {
+  loadError = 'No se pudieron cargar las publicaciones. Recarga la página para intentarlo de nuevo.';
+}
+---
+
+<DashboardLayout title="Publicaciones">
+  <PostsManager client:load initialPosts={posts} initialError={loadError} />
+</DashboardLayout>

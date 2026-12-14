@@ -1,0 +1,24 @@
+-- ============================================================================
+-- ezweb — Seed / primeros pasos
+-- ============================================================================
+--
+-- IMPORTANTE: los usuarios se crean a través de Supabase Auth (login con Google
+-- o email), no por SQL. Este archivo solo muestra cómo promover al primer
+-- administrador una vez que el usuario ya existe en `auth.users`.
+--
+-- Para promover a un usuario a administrador, ejecuta (sustituyendo el email):
+--
+--   update public.profiles
+--   set role = 'admin'
+--   where email = 'admin@tuempresa.com';
+--
+-- O bien usa el panel del dashboard (/dashboard/usuarios) una vez que ya
+-- hayas iniciado sesión como administrador.
+--
+-- ---------------------------------------------------------------------------
+-- Ejemplo de publicaciones de demostración (opcional, solo para desarrollo)
+-- ---------------------------------------------------------------------------
+-- insert into public.posts (title, content, channels, status, scheduled_for, created_by)
+-- values
+--   ('Bienvenida', 'Hola 👋 Estamos estrenando nuestro canal.', '{facebook}', 'draft', null, '<uuid-del-usuario>'),
+--   ('Promo de lanzamiento', 'Automatiza tu marketing con IA.', '{facebook,whatsapp}', 'scheduled', now() + interval '1 day', '<uuid-del-usuario>');

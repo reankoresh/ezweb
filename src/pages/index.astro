@@ -1,0 +1,415 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LogoMarquee from '../components/ui/logo-marquee';
+import VideoMarquee from '../components/react/VideoMarquee';
+import KineticGrid from '../components/react/KineticGrid';
+import { logos } from '../lib/logos';
+---
+
+<BaseLayout>
+  <!-- Hero (estilo Framo) -->
+  <section class="relative overflow-hidden bg-brand-950 dark:bg-[#0b1220]">
+    <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+    <div class="absolute inset-0 bg-gradient-to-br from-brand-600 via-brand-700 to-brand-900 dark:from-[#1d2b8c] dark:via-[#14254f] dark:to-[#0b1220]"></div>
+      <div class="absolute -right-40 -top-40 size-[36rem] rounded-full bg-tertiary-500/30 blur-3xl"></div>
+      <div class="absolute -bottom-48 left-1/3 size-[32rem] rounded-full bg-accent-500/20 blur-3xl"></div>
+      <KineticGrid client:load />
+      <div class="absolute inset-0 bg-black/10"></div>
+    </div>
+
+    <div class="container-site relative z-10 pb-14 pt-28 sm:pt-32 lg:pb-20 lg:pt-36">
+      <div class="grid items-center gap-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
+        <div class="order-2 lg:order-1">
+          <h1 data-typewriter class="mt-6 max-w-4xl text-5xl font-extrabold leading-[0.98] tracking-tight text-white sm:text-6xl lg:text-6xl xl:text-7xl">Haz crecer tu negocio con marketing inteligente</h1>
+
+          <p data-typewriter data-mode="words" data-speed="0.7" class="mt-7 max-w-xl text-lg leading-relaxed text-white/75">Automatizamos la creación, publicación y análisis de tu contenido en redes sociales con inteligencia artificial. Tú enfócate en tu negocio; nosotros en que tu marca llegue más lejos.</p>
+
+          <div class="mt-9 flex flex-wrap gap-3">
+            <a href="/contacto" class="btn-secondary px-6 py-3 text-base">Empezar ahora</a>
+            <a href="/servicios" class="inline-flex items-center justify-center gap-2 rounded-lg border border-white/30 bg-white/10 px-6 py-3 text-base font-semibold text-white transition hover:bg-white/20">
+              Ver servicios
+            </a>
+          </div>
+        </div>
+
+        <div class="relative order-1 lg:order-2">
+          <div id="robot-wrap" style="opacity: 0; transition: opacity 0.55s ease;">
+            <model-viewer
+              id="robot3d"
+              src="/models/simple_robot_blue.glb"
+              alt="Robot 3D de ezweb"
+              camera-controls
+              camera-orbit="20deg 75deg auto"
+              disable-zoom
+              disable-pan
+              interaction-prompt="none"
+              shadow-intensity="0"
+              environment-image="neutral"
+              exposure="1"
+              animation-crossfade-duration="250"
+              touch-action="pan-y"
+              class="block h-[380px] w-full sm:h-[440px] lg:h-[480px]"
+              style="background: transparent; --poster-color: transparent;"
+            ></model-viewer>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-14 grid gap-3 sm:grid-cols-3">
+        <div class="flex items-center gap-3 rounded-xl border border-white/15 bg-white/10 p-3 backdrop-blur-sm">
+          <div class="grid size-10 shrink-0 place-items-center rounded-lg bg-white/15 text-white">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+          </div>
+          <div>
+            <p class="text-sm font-semibold text-white">Contenido con IA</p>
+            <p class="text-xs text-white/60">Ideas y textos</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3 rounded-xl border border-white/15 bg-white/10 p-3 backdrop-blur-sm">
+          <div class="grid size-10 shrink-0 place-items-center rounded-lg bg-white/15 text-white">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 12h8M12 8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" /><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" /></svg>
+          </div>
+          <div>
+            <p class="text-sm font-semibold text-white">Publicaciones</p>
+            <p class="text-xs text-white/60">Facebook &amp; WhatsApp</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3 rounded-xl border border-white/15 bg-white/10 p-3 backdrop-blur-sm">
+          <div class="grid size-10 shrink-0 place-items-center rounded-lg bg-white/15 text-white">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 2v4M16 2v4M4 8h16M4 6a2 2 0 012-2h12a2 2 0 012 2v12a2 2 0 01-2 2H6a2 2 0 01-2-2V6z" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+          </div>
+          <div>
+            <p class="text-sm font-semibold text-white">Calendario</p>
+            <p class="text-xs text-white/60">Programación</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      // Guard de motion reducido: si el usuario prefiere menos movimiento,
+      // el typewriter no se ejecuta y el texto aparece estático.
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var roots = document.querySelectorAll('[data-typewriter]');
+      if (!roots.length) return;
+      var nextStart = 400;
+      Array.prototype.forEach.call(roots, function (root) {
+        var mode = root.getAttribute('data-mode') || 'letters';
+        var speed = parseFloat(root.getAttribute('data-speed') || '1');
+        if (!isFinite(speed) || speed <= 0) speed = 1;
+        var delay = nextStart;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+        var nodes = [];
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        nodes.forEach(function (node) {
+          var text = node.nodeValue;
+          if (!text) return;
+          var frag = document.createDocumentFragment();
+
+          if (mode === 'words') {
+            var parts = text.match(/\S+|\s+/g) || [];
+            parts.forEach(function (part) {
+              if (/^\s+$/.test(part)) {
+                frag.appendChild(document.createTextNode(part));
+                delay += (40 + Math.random() * 40) * speed;
+              } else {
+                var word = document.createElement('span');
+                word.textContent = part;
+                word.className = 'hero-letter';
+                word.style.animationDelay = Math.round(delay) + 'ms';
+                frag.appendChild(word);
+                delay += (110 + Math.random() * 160) * speed;
+                if (/[.,;:!?\u2026]$/.test(part)) delay += 260 * speed;
+              }
+            });
+          } else {
+            for (var i = 0; i < text.length; i++) {
+              var ch = text.charAt(i);
+              if (ch === ' ' || ch === '\n' || ch === '\t') {
+                frag.appendChild(document.createTextNode(ch));
+                delay += (70 + Math.round(Math.random() * 90)) * speed;
+              } else {
+                var span = document.createElement('span');
+                span.textContent = ch;
+                span.className = 'hero-letter';
+                span.style.animationDelay = Math.round(delay) + 'ms';
+                frag.appendChild(span);
+                delay += (55 + Math.round(Math.random() * 75)) * speed;
+                if (ch === '.' || ch === ',' || ch === '!' || ch === '?' || ch === ';' || ch === ':' || ch === '\u2026') {
+                  delay += 240 * speed;
+                }
+              }
+            }
+          }
+
+          node.parentNode.replaceChild(frag, node);
+        });
+        nextStart = delay + 500;
+      });
+    })();
+  </script>
+
+  <script is:inline>
+    (function () {
+      var el = document.getElementById('robot3d');
+      var wrap = document.getElementById('robot-wrap');
+      if (!el || !wrap) return;
+      var started = false;
+
+      var clips = ['Character|Audio_1', 'Character|IDLE'];
+      var clipIndex = 0;
+
+      function playNextClip() {
+        var name = clips[clipIndex % clips.length];
+        clipIndex++;
+        var duration = name === 'Character|Audio_1' ? 6000 : 2000;
+        var speed = 0.7 + Math.random() * 0.6;
+        try {
+          el.animationName = name;
+          el.animationTimeScale = speed;
+          el.play();
+        } catch (e) {}
+        window.setTimeout(playNextClip, Math.max(1600, duration / speed + 300));
+      }
+
+      function reveal() {
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () {
+            wrap.style.opacity = '1';
+          });
+        });
+      }
+
+      function start() {
+        if (started) return;
+        started = true;
+        playNextClip();
+        reveal();
+        el.classList.add('robot-float');
+
+        // Parpadeo: apagar el material de los ojos (emisión + color base).
+        var eyeMat = null;
+        try {
+          if (el.model && el.model.materials) {
+            var mats = el.model.materials;
+            for (var mi = 0; mi < mats.length; mi++) {
+              if (mats[mi].name === 'Material') {
+                eyeMat = mats[mi];
+                break;
+              }
+            }
+          }
+        } catch (e) {}
+        if (eyeMat) {
+          var lightsOff = function () {
+            try {
+              eyeMat.setEmissiveFactor([0, 0, 0]);
+              eyeMat.setEmissiveStrength(0);
+              eyeMat.pbrMetallicRoughness.setBaseColorFactor([0, 0, 0, 1]);
+            } catch (e) {}
+          };
+          var lightsOn = function () {
+            try {
+              eyeMat.setEmissiveFactor([1, 1, 1]);
+              eyeMat.setEmissiveStrength(1);
+              eyeMat.pbrMetallicRoughness.setBaseColorFactor([1, 1, 1, 1]);
+            } catch (e) {}
+          };
+          var closeEye = function (duration, after) {
+            lightsOff();
+            window.setTimeout(function () {
+              lightsOn();
+              window.setTimeout(after, 60 + Math.random() * 50);
+            }, duration);
+          };
+          var scheduleBlink = function () {
+            window.setTimeout(function () {
+              var duration = 80 + Math.random() * 100;
+              if (Math.random() < 0.25) {
+                // Doble parpadeo ocasional
+                closeEye(duration, function () {
+                  closeEye(70 + Math.random() * 60, scheduleBlink);
+                });
+              } else {
+                closeEye(duration, scheduleBlink);
+              }
+            }, 1600 + Math.random() * 3400);
+          };
+          window.setTimeout(function () {
+            closeEye(90 + Math.random() * 60, scheduleBlink);
+          }, 1200 + Math.random() * 1600);
+        }
+      }
+
+      el.addEventListener('load', start, { once: true });
+      if (window.customElements && customElements.whenDefined) {
+        customElements.whenDefined('model-viewer').then(function () {
+          if (el.loaded) start();
+        });
+      }
+    })();
+  </script>
+
+  <!-- Stats -->
+  <section class="border-b border-line bg-white dark:border-slate-800 dark:bg-slate-950">
+    <div class="container-site grid grid-cols-3 gap-6 py-10">
+      <div>
+        <p class="text-3xl font-extrabold tracking-tight text-ink dark:text-white">+40%</p>
+        <p class="mt-1 text-sm text-ink-soft dark:text-[#8b93a4]">más alcance orgánico</p>
+      </div>
+      <div>
+        <p class="text-3xl font-extrabold tracking-tight text-ink dark:text-white">10 h</p>
+        <p class="mt-1 text-sm text-ink-soft dark:text-[#8b93a4]">ahorradas por semana</p>
+      </div>
+      <div>
+        <p class="text-3xl font-extrabold tracking-tight text-ink dark:text-white">24/7</p>
+        <p class="mt-1 text-sm text-ink-soft dark:text-[#8b93a4]">contenido programado</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Marquee de marcas y tecnologías -->
+  <section class="border-b border-line bg-white py-10 dark:bg-slate-950">
+    <p class="container-site text-center text-sm text-ink-muted">Marcas y tecnologías con las que trabajamos</p>
+    <LogoMarquee client:load logos={logos} className="mt-3" />
+  </section>
+
+  <!-- Servicios destacados -->
+  <section class="container-site py-20">
+    <div class="mx-auto max-w-2xl text-center">
+      <h2 class="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">Todo lo que necesitas para vender más</h2>
+      <p class="mt-4 text-lg text-slate-600">Tres pilares que transforman tu marketing en una máquina de crecimiento.</p>
+    </div>
+
+    <div class="mt-14 grid gap-6 md:grid-cols-3">
+      <a href="/servicios" class="group p-8">
+        <div class="grid size-12 place-items-center rounded-xl bg-brand-100 text-brand-600">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h10" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </div>
+        <h3 class="mt-5 text-lg font-bold tracking-tight text-slate-900">Creación de contenido con IA</h3>
+        <p class="mt-2 text-sm leading-relaxed text-slate-600">Generamos textos, ideas y calendarios de contenido adaptados a tu marca y audiencia.</p>
+        <span class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-600">Saber más</span>
+      </a>
+
+      <a href="/servicios" class="group p-8">
+        <div class="grid size-12 place-items-center rounded-xl bg-tertiary-500/10 text-tertiary-600">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M8 12h8M12 8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" />
+          </svg>
+        </div>
+        <h3 class="mt-5 text-lg font-bold tracking-tight text-slate-900">Publicación y programación</h3>
+        <p class="mt-2 text-sm leading-relaxed text-slate-600">Programamos y publicamos en Facebook y WhatsApp desde un único panel de control.</p>
+        <span class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-600">Saber más</span>
+      </a>
+
+      <a href="/servicios" class="group p-8">
+        <div class="grid size-12 place-items-center rounded-xl bg-accent-500/10 text-accent-600">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 19V5M4 19h16M8 15l3-3 3 2 4-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <h3 class="mt-5 text-lg font-bold tracking-tight text-slate-900">Análisis y optimización</h3>
+        <p class="mt-2 text-sm leading-relaxed text-slate-600">Medimos resultados y ajustamos la estrategia para maximizar tu retorno de inversión.</p>
+        <span class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-600">Saber más</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Cómo funciona -->
+  <section class="border-t border-line bg-white py-16 dark:border-slate-800 dark:bg-slate-950">
+    <div class="container-site">
+      <div class="mx-auto max-w-2xl text-center">
+        <h2 class="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl dark:text-white">Cómo funciona</h2>
+        <p class="mt-3 text-slate-600 dark:text-slate-400">Un proceso de tres pasos, sin fricción, desde el primer día.</p>
+      </div>
+
+      <div class="mt-10 grid gap-6 md:grid-cols-3">
+        <div class="border-t border-slate-200 pt-8 dark:border-slate-800">
+          <div class="flex items-baseline gap-3">
+            <span class="font-mono text-sm font-semibold text-brand-600">01</span>
+            <h3 class="text-lg font-bold tracking-tight text-slate-900 dark:text-white">Diagnóstico de marca</h3>
+          </div>
+          <p class="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">Analizamos tu negocio, tu audiencia y tus canales para diseñar un plan de crecimiento a medida.</p>
+        </div>
+        <div class="border-t border-slate-200 pt-8 dark:border-slate-800">
+          <div class="flex items-baseline gap-3">
+            <span class="font-mono text-sm font-semibold text-brand-600">02</span>
+            <h3 class="text-lg font-bold tracking-tight text-slate-900 dark:text-white">Producción con IA</h3>
+          </div>
+          <p class="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">Generamos textos, ideas y piezas visuales optimizadas para cada canal, con la calidad y consistencia que tu marca necesita.</p>
+        </div>
+        <div class="border-t border-slate-200 pt-8 dark:border-slate-800">
+          <div class="flex items-baseline gap-3">
+            <span class="font-mono text-sm font-semibold text-brand-600">03</span>
+            <h3 class="text-lg font-bold tracking-tight text-slate-900 dark:text-white">Publicación y medición</h3>
+          </div>
+          <p class="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">Programamos y publicamos en Facebook y WhatsApp desde un panel único, y medimos el rendimiento para optimizar continuamente.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Por qué ezweb / garantías -->
+  <section class="container-site py-16">
+    <div class="mx-auto max-w-2xl text-center">
+      <h2 class="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">Por qué trabajar con ezweb</h2>
+      <p class="mt-3 text-lg text-slate-600">Compromisos concretos, no promesas vacías.</p>
+    </div>
+
+    <div class="mt-10 grid gap-6 md:grid-cols-2">
+      <div class="border-t border-slate-200 pt-8 dark:border-slate-800">
+        <h3 class="text-lg font-bold tracking-tight text-slate-900 dark:text-white">Resultados medibles</h3>
+        <p class="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">Definimos métricas para evaluar cada publicación y campaña. Te mostramos los resultados con datos, no suposiciones.</p>
+      </div>
+      <div class="border-t border-slate-200 pt-8 dark:border-slate-800">
+        <h3 class="text-lg font-bold tracking-tight text-slate-900 dark:text-white">Transparencia total</h3>
+        <p class="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">Sabes qué se publica, cuándo y por qué. Acceso completo al panel y reportes sin letra pequeña.</p>
+      </div>
+      <div class="border-t border-slate-200 pt-8 dark:border-slate-800">
+        <h3 class="text-lg font-bold tracking-tight text-slate-900 dark:text-white">Soporte real</h3>
+        <p class="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">Una persona que responde, no un chatbot. Te acompañamos desde el primer día y después.</p>
+      </div>
+      <div class="border-t border-slate-200 pt-8 dark:border-slate-800">
+        <h3 class="text-lg font-bold tracking-tight text-slate-900 dark:text-white">Sin riesgo</h3>
+        <p class="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">Si no ves resultados en los primeros 30 días, continuamos gratis hasta que los veas.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Videos -->
+  <section class="border-b border-slate-200 bg-white py-16 dark:border-slate-800 dark:bg-slate-950">
+    <div class="container-site">
+      <div class="mx-auto max-w-2xl text-center">
+        <h2 class="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl dark:text-white">Contenido que habla por nosotros</h2>
+        <p class="mt-3 text-slate-600 dark:text-slate-400">Una selección de videos sobre marketing. Pasa el cursor o toca una tarjeta para reproducirla.</p>
+      </div>
+    </div>
+    <div class="mt-10">
+      <VideoMarquee client:visible />
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="container-site pb-20">
+    <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand-700 to-brand-900 px-8 py-16 text-center text-white sm:px-16">
+      <div class="absolute -right-16 -top-16 size-64 rounded-full bg-white/10 blur-2xl" aria-hidden="true"></div>
+      <h2 class="text-3xl font-extrabold tracking-tight sm:text-4xl">¿Listo para transformar tu marketing?</h2>
+      <p class="mx-auto mt-4 max-w-xl text-brand-100">
+        Cuéntanos qué necesitas y te mostramos cómo la IA puede hacer crecer tu negocio.
+      </p>
+      <div class="mt-8 flex flex-wrap justify-center gap-3">
+        <a href="/contacto" class="inline-flex items-center justify-center gap-2 rounded-lg font-semibold bg-white px-6 py-3 text-base text-brand-700 hover:bg-brand-50">Contactar ahora</a>
+        <a href="/login" class="inline-flex items-center justify-center gap-2 rounded-lg font-semibold border border-white/30 bg-white/10 px-6 py-3 text-base text-white hover:bg-white/20">Acceso al panel</a>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+</BaseLayout>

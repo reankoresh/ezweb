@@ -1,0 +1,84 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+
+const cases = [
+  {
+    business: 'Cafetería de especialidad en Roma',
+    challenge: 'Publicaban sin estrategia y el alcance orgánico caía mes a mes.',
+    solution: 'Contenido con IA adaptado a la audiencia local y programación en Facebook.',
+    metrics: [
+      { before: '8% de alcance', after: '42% de alcance' },
+      { before: '0 interacciones', after: '120 interacciones/mes' },
+    ],
+    quote: 'En 3 meses duplicamos el alcance sin contratar más gente.',
+  },
+  {
+    business: 'Tienda de ropa en línea',
+    challenge: 'Los clientes preguntaban por WhatsApp, pero las respuestas eran lentas.',
+    solution: 'WhatsApp Business integrado y respuestas automatizadas con IA.',
+    metrics: [
+      { before: '2 h de respuesta', after: '5 min de respuesta' },
+      { before: '15% de conversión', after: '38% de conversión' },
+    ],
+    quote: 'WhatsApp dejó de ser un dolor y pasó a ser nuestro canal de venta.',
+  },
+  {
+    business: 'Bufete de contadores',
+    challenge: 'Agenda desordenada y clientes que agendaban por teléfono.',
+    solution: 'Calendario con Google Calendar y publicaciones programadas que derivan a consulta.',
+    metrics: [
+      { before: '6 consultas/semana', after: '14 consultas/semana' },
+      { before: 'Sin agenda digital', after: 'Agenda digital completa' },
+    ],
+    quote: 'La agenda se llenó sin hacer llamadas. El calendario hizo el trabajo.',
+  },
+];
+---
+
+<BaseLayout title="Casos y ejemplos" description="Ejemplos ilustrativos de cómo el marketing con IA puede adaptarse a distintos sectores y necesidades de negocio.">
+  <PageHero
+    title="Marketing pensado para los retos de tu negocio"
+    description="Explora distintas formas de aplicar estrategia, automatización y medición en negocios de diferentes sectores."
+  />
+
+  <section class="container-site py-16">
+    <p class="mx-auto max-w-3xl text-center text-sm text-slate-600 dark:text-slate-400">
+      Estos escenarios son ilustrativos y no representan resultados verificados de clientes ni garantizan resultados específicos.
+    </p>
+    <div class="mt-10 grid gap-10 md:grid-cols-3">
+      {cases.map((successCase) => (
+        <article class="border border-slate-200 rounded-lg p-6 dark:border-slate-800">
+          <h2 class="text-lg font-bold tracking-tight text-slate-900 dark:text-white">{successCase.business}</h2>
+          <p class="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">{successCase.challenge}</p>
+          <p class="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">{successCase.solution}</p>
+
+          <div class="mt-5 grid gap-3">
+            {successCase.metrics.map((metric) => (
+              <div class="flex items-center gap-3 border-t border-slate-200 pt-3 dark:border-slate-800">
+                <div class="flex-1">
+                  <p class="text-xs text-slate-500 dark:text-slate-400">antes</p>
+                  <p class="mt-1 text-sm font-semibold text-slate-700 dark:text-slate-300">{metric.before}</p>
+                </div>
+                <div class="flex-1 border-l border-slate-200 pl-3 dark:border-slate-800">
+                  <p class="text-xs text-brand-600 dark:text-brand-400">después</p>
+                  <p class="mt-1 text-sm font-semibold text-slate-900 dark:text-white">{metric.after}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <blockquote class="mt-5 border-l-2 border-brand-600 pl-4 text-sm italic text-slate-600 dark:text-slate-400">
+            {successCase.quote}
+          </blockquote>
+        </article>
+      ))}
+    </div>
+
+    <div class="mt-16 text-center">
+      <h2 class="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">¿Quieres explorar una estrategia para tu negocio?</h2>
+      <p class="mt-3 text-slate-600 dark:text-slate-400">Cuéntanos tus objetivos y revisaremos qué enfoque puede tener sentido para tu operación.</p>
+      <a href="/contacto" class="btn-primary mt-6 px-6 py-3 text-base">Solicitar consulta</a>
+    </div>
+  </section>
+</BaseLayout>

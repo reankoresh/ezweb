@@ -1,0 +1,8 @@
+---
+import DashboardLayout from '../../layouts/DashboardLayout.astro';
+import UsersManager from '../../components/react/dashboard/UsersManager';
+---
+
+<DashboardLayout title="Usuarios y roles">
+  <UsersManager client:load />
+</DashboardLayout>

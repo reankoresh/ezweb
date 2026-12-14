@@ -1,0 +1,155 @@
+---
+import DashboardLayout from '../../layouts/DashboardLayout.astro';
+import { userName, isAdmin } from '../../lib/supabase/auth';
+import { config } from '../../lib/config';
+import { loadGoogleCredentials } from '../../lib/integrations/google-calendar';
+
+const user = Astro.locals.user;
+const role = Astro.locals.role;
+const displayName = userName(user);
+const admin = isAdmin(role);
+
+let googleOk = false;
+try {
+  googleOk = Boolean(loadGoogleCredentials());
+} catch {
+  googleOk = false;
+}
+
+const integrations = [
+  {
+    name: 'Facebook (Meta)',
+    ok: Boolean(config.meta.accessToken && config.meta.pageId),
+    hint: 'META_ACCESS_TOKEN + META_PAGE_ID',
+  },
+  {
+    name: 'WhatsApp Business',
+    ok: Boolean(config.whatsapp.accessToken && config.whatsapp.phoneNumberId),
+    hint: 'WHATSAPP_ACCESS_TOKEN + WHATSAPP_PHONE_NUMBER_ID',
+  },
+  {
+    name: 'Google Calendar',
+    ok: googleOk,
+    hint: 'GOOGLE_SERVICE_ACCOUNT_JSON',
+  },
+];
+---
+
+<DashboardLayout title="Resumen">
+  <div class="grid gap-6">
+    <!-- Bienvenida -->
+    <div class="rounded-3xl border border-white/70 bg-white p-6 shadow-sm sm:p-8 dark:border-slate-800 dark:bg-[#12141c]">
+      <p class="font-mono text-[0.7rem] uppercase tracking-[0.18em] text-[#7e808c] dark:text-slate-400">Panel de control</p>
+      <h2 class="mt-2 text-2xl font-extrabold tracking-tight text-[#352b38] sm:text-3xl dark:text-white">Hola, {displayName} 👋</h2>
+      <p class="mt-2 text-[#7e808c] dark:text-slate-400">
+        Tienes acceso de <strong>{admin ? 'administrador' : 'editor'}</strong>.
+        {admin
+          ? ' Puedes gestionar publicaciones, calendario y usuarios del equipo.'
+          : ' Puedes crear, editar y programar publicaciones, y gestionar el calendario.'}
+      </p>
+    </div>
+
+    <!-- Accesos rápidos (tarjetas pastel) -->
+    <div class="grid gap-6 sm:grid-cols-2">
+      <a
+        href="/dashboard/publicaciones"
+        class="group rounded-3xl border border-[#d9dfff] bg-[#e0e7ff] p-6 transition hover:-translate-y-0.5 hover:shadow-md dark:border-[#2a2f52] dark:bg-[#1a1f3d]"
+      >
+        <div class="flex items-start justify-between">
+          <div class="grid size-11 place-items-center rounded-2xl bg-white/70 text-brand-700 dark:bg-white/10 dark:text-brand-300">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M7 4h10M7 4v16M7 4l-3 2M17 4v16M17 4l3 2M7 10h10M7 14h10" />
+            </svg>
+          </div>
+          <span class="grid size-9 place-items-center rounded-full bg-white/70 text-[#352b38] dark:bg-white/10 dark:text-white">→</span>
+        </div>
+        <h3 class="mt-5 text-lg font-bold tracking-tight text-[#352b38] dark:text-white">Publicaciones</h3>
+        <p class="mt-1 text-sm text-[#4b5563] dark:text-slate-300">Crea y publica en Facebook y WhatsApp.</p>
+      </a>
+
+      <a
+        href="/dashboard/calendario"
+        class="group rounded-3xl border border-[#cfe3fd] bg-[#dbeafe] p-6 transition hover:-translate-y-0.5 hover:shadow-md dark:border-[#253a5a] dark:bg-[#15233a]"
+      >
+        <div class="flex items-start justify-between">
+          <div class="grid size-11 place-items-center rounded-2xl bg-white/70 text-tertiary-600 dark:bg-white/10 dark:text-tertiary-300">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M8 2v4M16 2v4M4 8h16M4 6a2 2 0 012-2h12a2 2 0 012 2v12a2 2 0 01-2 2H6a2 2 0 01-2-2V6z" />
+            </svg>
+          </div>
+          <span class="grid size-9 place-items-center rounded-full bg-white/70 text-[#352b38] dark:bg-white/10 dark:text-white">→</span>
+        </div>
+        <h3 class="mt-5 text-lg font-bold tracking-tight text-[#352b38] dark:text-white">Calendario</h3>
+        <p class="mt-1 text-sm text-[#4b5563] dark:text-slate-300">Programa y visualiza tus publicaciones como eventos.</p>
+      </a>
+    </div>
+
+    <!-- Estado de integraciones -->
+    <div class="rounded-3xl border border-white/70 bg-white p-6 shadow-sm sm:p-8 dark:border-slate-800 dark:bg-[#12141c]">
+      <h3 class="text-lg font-bold tracking-tight text-[#352b38] dark:text-white">Estado de integraciones</h3>
+      <p class="mt-1 text-sm text-[#7e808c] dark:text-slate-400">Configura las credenciales en las variables de entorno (<code>.env</code>).</p>
+      <ul class="mt-5 divide-y divide-slate-100 dark:divide-slate-800">
+        {integrations.map((integration) => (
+          <li class="flex items-center justify-between gap-4 py-3">
+            <div>
+              <p class="font-medium text-[#352b38] dark:text-white">{integration.name}</p>
+              <p class="text-xs text-[#7e808c] dark:text-slate-400">{integration.hint}</p>
+            </div>
+            <span class={`badge ${integration.ok ? 'bg-[#d1fae5] text-[#067a55] dark:bg-[#064e2e] dark:text-emerald-300' : 'bg-[#fce7f3] text-[#be185d] dark:bg-[#3f1529] dark:text-pink-300'}`}>
+              {integration.ok ? 'Configurado' : 'Pendiente'}
+            </span>
+          </li>
+        ))}
+      </ul>
+
+      <div class="mt-4 flex flex-wrap items-center gap-3">
+        <button
+          type="button"
+          data-meta-check
+          class="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-[#352b38] transition hover:border-brand-300 hover:text-brand-700 disabled:opacity-60 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+        >
+          Probar conexión con Facebook
+        </button>
+        <p data-meta-result class="text-sm text-[#7e808c] dark:text-slate-400"></p>
+      </div>
+    </div>
+  </div>
+
+  <script is:inline>
+    (function () {
+      var button = document.querySelector('[data-meta-check]');
+      var output = document.querySelector('[data-meta-result]');
+      if (!button || !output) return;
+
+      button.addEventListener('click', function () {
+        button.disabled = true;
+        output.textContent = 'Comprobando…';
+        output.className = 'text-sm text-[#7e808c] dark:text-slate-400';
+
+        fetch('/api/integrations/meta/status')
+          .then(function (response) {
+            return response.json();
+          })
+          .then(function (data) {
+            if (data.ok) {
+              var followers =
+                data.page.fanCount != null ? ' · ' + data.page.fanCount + ' seguidores' : '';
+              output.textContent =
+                'Conectado a «' + data.page.name + '» (ID ' + data.page.id + ')' + followers;
+              output.className = 'text-sm font-medium text-emerald-600 dark:text-emerald-400';
+            } else {
+              output.textContent = data.error || 'No se pudo conectar.';
+              output.className = 'text-sm font-medium text-rose-600 dark:text-rose-400';
+            }
+          })
+          .catch(function () {
+            output.textContent = 'Error de red al comprobar la conexión.';
+            output.className = 'text-sm font-medium text-rose-600 dark:text-rose-400';
+          })
+          .then(function () {
+            button.disabled = false;
+          });
+      });
+    })();
+  </script>
+</DashboardLayout>

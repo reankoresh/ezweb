@@ -1,0 +1,76 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const faqs = [
+  {
+    question: '¿Qué es el marketing con IA y cómo funciona?',
+    answer:
+      'Usamos inteligencia artificial para generar textos, ideas y piezas visuales adaptadas a cada canal. La IA propone; tú revisas y validas el contenido, y el sistema facilita su programación y publicación.',
+  },
+  {
+    question: '¿Cómo se publica en Facebook y WhatsApp?',
+    answer:
+      'Desde un mismo panel puedes gestionar la programación y publicación en Facebook (Meta Graph API) y WhatsApp (WhatsApp Business API), además de dar seguimiento al contenido sin tener que abrir cada plataforma por separado.',
+  },
+  {
+    question: '¿Cómo se integra Google Calendar?',
+    answer:
+      'Las publicaciones programadas pueden aparecer como eventos en Google Calendar. Desde el panel puedes crear y editar eventos, y consultar tu agenda en un solo lugar.',
+  },
+  {
+    question: '¿Qué pasa si no veo resultados en los primeros 30 días?',
+    answer:
+      'Continuamos gratis hasta que los veas. La garantía de 30 días es concreta: si no ves resultados, seguimos trabajando sin costo hasta que los veas.',
+  },
+  {
+    question: '¿Es el panel de control seguro?',
+    answer:
+      'Sí. Usamos Supabase Auth (Google OAuth y correo electrónico con contraseña), sesiones gestionadas de forma segura en el servidor (cookies httpOnly) y control de acceso por roles respaldado por políticas RLS en Supabase.',
+  },
+  {
+    question: '¿Cómo se evalúan los resultados?',
+    answer:
+      'Definimos métricas para evaluar el rendimiento de las publicaciones y campañas. La frecuencia de los reportes se acuerda según el alcance del servicio.',
+  },
+  {
+    question: '¿Necesito contratar más gente para usar ezweb?',
+    answer:
+      'No necesariamente. El servicio ayuda a reducir tareas repetitivas de creación, programación y seguimiento; el tiempo que puedes ahorrar depende del volumen y los procesos de cada negocio.',
+  },
+  {
+    question: '¿Qué canales están disponibles además de Facebook y WhatsApp?',
+    answer:
+      'La disponibilidad de otros canales se define en la cotización, de acuerdo con los objetivos y las necesidades de cada negocio.',
+  },
+];
+---
+
+<BaseLayout title="Preguntas frecuentes" description="Respuestas a las dudas más comunes sobre el marketing con IA de ezweb: cómo funciona, publicación, seguridad y resultados.">
+  <section class="border-b border-slate-200 bg-gradient-to-b from-brand-50 to-white dark:border-slate-800 dark:from-slate-950 dark:to-slate-950">
+    <div class="container-site py-20">
+      <h1 class="max-w-3xl text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl dark:text-white">
+        Preguntas frecuentes
+      </h1>
+      <p class="mt-5 max-w-2xl text-lg text-slate-600 dark:text-slate-400">
+        Las dudas que más nos llegan sobre el marketing con IA. Si no ves la tuya, escríbenos.
+      </p>
+    </div>
+  </section>
+
+  <section class="container-site py-16">
+    <div class="mt-10 grid gap-3">
+      {faqs.map((faq) => (
+        <details class="border border-slate-200 rounded-lg p-4 dark:border-slate-800">
+          <summary class="text-sm font-semibold text-slate-900 dark:text-white">{faq.question}</summary>
+          <p class="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">{faq.answer}</p>
+        </details>
+      ))}
+    </div>
+
+    <div class="mt-16 text-center">
+      <h2 class="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">¿No encontraste tu respuesta?</h2>
+      <p class="mt-3 text-slate-600 dark:text-slate-400">Escríbenos y te respondemos en menos de 24 horas hábiles.</p>
+      <a href="/contacto" class="btn-primary mt-6 px-6 py-3 text-base">Escribir</a>
+    </div>
+  </section>
+</BaseLayout>

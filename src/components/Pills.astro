@@ -1,0 +1,516 @@
+<!--
+  Pills.astro — Sección interactiva "Why OpenMotion?" (Astro.js, isla con script cliente nativo).
+  Uso: copia a src/components/ e importa: import Pills from '../components/Pills.astro';
+  Sin dependencias externas: CSS propio + SVGs inline. Botones y contenedores con glassmorphism.
+-->
+<section class="om">
+  <style>
+    .om {
+      --om-glass-glow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      --om-mute: #9ca3af;
+      --om-green: #7ee787;
+      --om-mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, monospace;
+      position: relative;
+      padding: clamp(2.5rem, 6vw, 4.5rem) clamp(1.25rem, 4vw, 3rem);
+      font-family: "Poppins", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      color: #e5e7eb;
+      /* Continúa el degradado del PageHero (#1d2b8c → #121a57) con los mismos orbes de marca */
+      background:
+        radial-gradient(38rem 38rem at 88% -12%, rgba(134, 79, 254, 0.28), transparent 62%),
+        radial-gradient(30rem 30rem at 12% 112%, rgba(255, 61, 92, 0.14), transparent 60%),
+        linear-gradient(180deg, #1d2b8c, #121a57);
+      overflow: hidden;
+    }
+    .om *, .om *::before, .om *::after { box-sizing: border-box; }
+
+    .om-head { max-width: 720px; margin: 0 auto clamp(1.75rem, 4vw, 2.75rem); text-align: center; }
+    .om-head h2 { margin: 0 0 0.6rem; font-size: clamp(1.9rem, 4vw, 2.6rem); font-weight: 700; letter-spacing: -0.02em; color: #ffffff; }
+    .om-head p { margin: 0; font-size: 1.05rem; color: rgba(255, 255, 255, 0.72); }
+
+    /* Modo oscuro: el hero cierra en #0b1220, Pills sigue el mismo tono */
+    .dark .om {
+      background:
+        radial-gradient(38rem 38rem at 88% -12%, rgba(134, 79, 254, 0.22), transparent 62%),
+        radial-gradient(30rem 30rem at 12% 112%, rgba(255, 61, 92, 0.10), transparent 60%),
+        linear-gradient(180deg, #101736, #0b1220);
+    }
+
+    .om-layout { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 1.25rem; max-width: 1180px; margin: 0 auto; align-items: start; }
+    .om-layout > * { min-width: 0; }
+
+    /* ---- Selectores (glassmorphism) ---- */
+    .om-tabs { display: flex; flex-direction: column; gap: 0.75rem; }
+    .om-tab-icon svg { width: 18px; height: 18px; }
+    .om-tab-text { display: flex; flex-direction: column; gap: 0.25rem; min-width: 0; }
+    .om-tab-desc { font-weight: 400; font-size: 0.85rem; color: rgba(255, 255, 255, 0.72); line-height: 1.45; }
+    .om-tab:not(.is-active) .om-tab-sub,
+    .om-tab:not(.is-active) .om-tab-desc { display: none; }
+    .om-tab.is-active {
+      align-items: flex-start;
+    }
+
+    /* ---- Paneles (contenedor glass) ---- */
+    .om-preview { display: flex; flex-direction: column; gap: 1rem; min-width: 0; }
+    .om-panel-summary { display: none; }
+    .om-panel-card {
+      padding: clamp(1.25rem, 3vw, 2rem);
+      min-height: 420px;
+      min-width: 0;
+    }
+    .om-panel[hidden] { display: none; }
+    .om-panel.om-anim { animation: om-fade 0.25s ease; }
+    @keyframes om-fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+    .om-panel-title { font-size: 1.05rem; font-weight: 700; color: #ffffff; margin: 0 0 1rem; }
+    .om-panel-foot { margin-top: 1rem; font-size: 0.85rem; color: var(--om-mute); }
+
+    /* ---- Panel 1: MOTION.md ---- */
+    .om-code-head { font-family: var(--om-mono); font-weight: 700; font-size: 0.95rem; color: #ffffff; margin-bottom: 0.75rem; }
+    .om-code-list {
+      list-style: none; margin: 0; padding: 1rem 1.25rem;
+      border-radius: 14px; background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      counter-reset: om-line; font-family: var(--om-mono);
+      font-size: 0.85rem; line-height: 1.9; color: #e5e7eb;
+      overflow-x: auto; max-width: 100%;
+    }
+    .om-code-list li { display: flex; gap: 1rem; white-space: pre; }
+    .om-code-list li::before {
+      counter-increment: om-line; content: counter(om-line);
+      flex: none; width: 1.5rem; text-align: right; color: var(--om-mute); user-select: none;
+    }
+    .om-code-list .k { color: var(--om-green); }
+    .om-code-list .v { color: var(--om-mute); }
+
+    /* ---- Panel 2: Resources ---- */
+    .om-res-head { font-size: 1.05rem; font-weight: 700; color: #ffffff; margin: 0 0 1.25rem; }
+    .om-res-grid { display: grid; grid-template-columns: minmax(150px, 200px) minmax(0, 1fr); gap: 1.25rem; }
+    .om-metric { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1.25rem; }
+    .om-metric-num { font-size: 40px; font-weight: 700; line-height: 1; color: #ffffff; }
+    .om-badge {
+      align-self: flex-start; background: #1c1d1f; color: #ffffff;
+      font-size: 0.72rem; font-weight: 600; padding: 0.3rem 0.55rem;
+      border-radius: 5px; border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .om-res-hero {
+      position: relative; height: 190px; border-radius: 16px; overflow: hidden;
+      background: linear-gradient(120deg, #f28b75 0%, #d98ab8 52%, #6c8ce6 100%);
+      margin-bottom: 1rem;
+    }
+    .om-res-hero::before, .om-res-hero::after { content: ""; position: absolute; left: 8%; right: 8%; height: 26px; border-radius: 9999px; }
+    .om-res-hero::before { top: 26%; background: rgba(255, 255, 255, 0.28); }
+    .om-res-hero::after { top: 56%; background: rgba(108, 140, 230, 0.45); }
+    .om-res-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; }
+    .om-icon-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.5rem; align-content: start; }
+    .om-icon-grid span {
+      display: grid; place-items: center; aspect-ratio: 1; border-radius: 10px;
+      background: rgba(255, 255, 255, 0.08); color: #e5e7eb; border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .om-icon-grid svg { width: 17px; height: 17px; }
+    .om-tech-card {
+      position: relative; background: #111315; border: 1px solid #26282c;
+      padding: 1rem; overflow: hidden; display: flex; flex-direction: column; justify-content: center; gap: 0.4rem;
+    }
+    .om-tech-card b { font-size: 0.72rem; letter-spacing: 0.14em; color: #e5e7eb; font-weight: 700; }
+    .om-tech-card span { font-size: 0.72rem; letter-spacing: 0.14em; color: #9ca3af; }
+    .om-tech-arc {
+      position: absolute; right: -40px; bottom: -60px; width: 190px; height: 190px;
+      border: 2px dashed rgba(255, 255, 255, 0.16); border-radius: 50%;
+    }
+    .om-res-foot { display: flex; justify-content: flex-end; margin-top: 1.25rem; }
+    .om-cta {
+      border: 1px solid rgba(255, 255, 255, 0.18); background: #1c1d1f; color: #ffffff;
+      font-weight: 600; font-size: 0.85rem; padding: 0.65rem 1.2rem; border-radius: 9999px;
+      cursor: pointer; font-family: inherit; transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .om-cta:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35); }
+
+    /* ---- Panel 3: Quality ---- */
+    .om-q-labels { display: flex; justify-content: space-between; margin-bottom: 0.6rem; font-size: 0.8rem; font-weight: 600; color: rgba(255, 255, 255, 0.75); }
+    .om-q-box { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: #26282c; border: 1px solid #26282c; overflow: hidden; }
+    .om-q-col { background: #141517; min-width: 0; }
+    .om-q-bar { padding: 0.55rem 0.9rem; background: #1c1e22; font-family: var(--om-mono); font-size: 0.72rem; color: #6b7280; border-bottom: 1px solid #26282c; }
+    .om-q-code { padding: 1.6rem 1rem; font-family: var(--om-mono); font-size: 1.05rem; color: #e5e7eb; white-space: pre; overflow-x: auto; }
+
+    /* ---- Panel 4: Create & Edit (mock editor, ventana clara dentro del glass) ---- */
+    .om-editor { border: 1px solid #e5e7eb; overflow: hidden; background: #ffffff; color: #111315; }
+    .om-ed-top { display: flex; align-items: center; gap: 0.75rem; padding: 0.55rem 0.8rem; border-bottom: 1px solid #e5e7eb; background: #fafafa; }
+    .om-ed-tab { font-size: 0.75rem; font-weight: 600; color: #374151; padding: 0.3rem 0.6rem; border-radius: 6px; }
+    .om-ed-tab.is-on { background: #eef2f7; color: #111315; }
+    .om-ed-title { flex: 1; text-align: center; font-family: var(--om-mono); font-size: 0.75rem; color: #374151; }
+    .om-ed-export { background: #111315; color: #ffffff; font-size: 0.72rem; font-weight: 600; border: none; border-radius: 7px; padding: 0.35rem 0.7rem; cursor: pointer; font-family: inherit; }
+    .om-ed-sub { display: flex; align-items: center; gap: 1rem; padding: 0.45rem 0.8rem; border-bottom: 1px solid #e5e7eb; font-size: 0.72rem; color: #6b7280; font-weight: 600; }
+    .om-ed-sub .om-ed-pct { margin-left: auto; }
+    .om-ed-work { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 0.8rem; padding: 0.8rem; }
+    .om-ed-side { display: flex; flex-direction: column; gap: 0.5rem; min-width: 0; }
+    .om-ed-search { border: 1px solid #e5e7eb; border-radius: 8px; padding: 0.4rem 0.6rem; font-size: 0.72rem; color: #9ca3af; background: #ffffff; }
+    .om-ed-import { align-self: flex-start; border: 1px solid #e5e7eb; background: #ffffff; border-radius: 8px; font-size: 0.72rem; font-weight: 600; color: #374151; padding: 0.35rem 0.6rem; cursor: pointer; font-family: inherit; }
+    .om-ed-filters { display: flex; gap: 0.4rem; }
+    .om-ed-filter { font-size: 0.68rem; font-weight: 600; color: #6b7280; border: 1px solid #e5e7eb; border-radius: 9999px; padding: 0.2rem 0.55rem; background: #ffffff; }
+    .om-ed-filter.is-on { background: #111315; color: #ffffff; border-color: #111315; }
+    .om-ed-thumb { height: 64px; border-radius: 8px; background: linear-gradient(135deg, #93c5fd, #c4b5fd); border: 1px solid #e5e7eb; }
+    .om-ed-file { font-family: var(--om-mono); font-size: 0.65rem; color: #6b7280; }
+    .om-ed-stage {
+      position: relative; border-radius: 10px; overflow: hidden; min-height: 220px;
+      background: linear-gradient(180deg, #a5d8ff, #f8fafc);
+      border: 1px solid #e5e7eb; display: grid; place-items: center;
+    }
+    .om-ed-stage h4 { margin: 0; font-size: 1.15rem; font-weight: 700; color: #1f2937; }
+    .om-ed-card {
+      position: absolute; right: 10%; bottom: 14%; background: #ffffff; border: 1px solid #e5e7eb;
+      padding: 0.5rem 0.7rem; box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
+    }
+    .om-ed-card b { display: block; font-size: 0.7rem; color: #111315; }
+    .om-ed-card span { font-size: 0.65rem; color: #6b7280; }
+    .om-ed-cursor { position: absolute; left: 30%; top: 38%; color: #111315; }
+    .om-ed-time { display: flex; align-items: center; gap: 0.8rem; padding: 0.6rem 0.8rem; border-top: 1px solid #e5e7eb; background: #fafafa; font-family: var(--om-mono); font-size: 0.68rem; color: #6b7280; }
+    .om-ed-play { width: 26px; height: 26px; border-radius: 50%; border: 1px solid #e5e7eb; background: #ffffff; display: grid; place-items: center; color: #111315; cursor: pointer; flex: none; }
+    .om-ed-track { position: relative; flex: 1; height: 34px; border-radius: 8px; background: linear-gradient(90deg, #dbeafe, #e9d5ff); border: 1px solid #e5e7eb; overflow: hidden; }
+    .om-ed-marker { position: absolute; left: 20%; top: 0; bottom: 0; width: 2px; background: #16a34a; }
+    .om-ed-drop {
+      position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+      font-size: 0.62rem; color: #6b7280; background: rgba(255, 255, 255, 0.7); padding: 0.15rem 0.4rem; border-radius: 6px;
+    }
+    .om-ed-scale { display: flex; justify-content: space-between; padding: 0.3rem 0.8rem 0.55rem; font-family: var(--om-mono); font-size: 0.62rem; color: #9ca3af; background: #fafafa; border-top: 1px solid #e5e7eb; }
+
+    /* ---- Panel 5: BYOA & BYOK ---- */
+    .om-bya-label { display: inline-block; margin-bottom: 0.8rem; }
+    .om-agents { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; margin-bottom: 1.5rem; }
+    .om-agent {
+      display: flex; align-items: center; gap: 0.6rem; padding: 0.75rem 0.9rem;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-weight: 600; font-size: 0.88rem; color: #e5e7eb; background: rgba(255, 255, 255, 0.07);
+    }
+    .om-agent svg { width: 20px; height: 20px; color: #e5e7eb; flex: none; }
+    .om-env-card { border: 1px solid rgba(255, 255, 255, 0.14); overflow: hidden; background: rgba(255, 255, 255, 0.05); max-width: 520px; }
+    .om-env-head {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 0.6rem 0.9rem; border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 0.85rem; color: #ffffff;
+    }
+    .om-env-head b { font-family: var(--om-mono); }
+    .om-env-lock { display: flex; align-items: center; gap: 0.4rem; font-size: 0.72rem; color: #4ade80; font-weight: 600; }
+    .om-env-body {
+      font-family: var(--om-mono); font-size: 0.8rem; padding: 0.75rem 0.9rem;
+      display: flex; flex-direction: column; gap: 0.45rem; background: rgba(255, 255, 255, 0.04);
+    }
+    .om-env-row { display: flex; gap: 0.75rem; }
+    .om-env-row .n { width: 1.25rem; text-align: right; color: var(--om-mute); user-select: none; flex: none; }
+    .om-env-row .key { color: var(--om-green); }
+    .om-env-row .val { color: var(--om-mute); }
+
+    /* ---- Móvil ---- */
+    @media (max-width: 860px) {
+      .om-layout { grid-template-columns: 1fr; }
+      .om-tabs { flex-direction: row; overflow-x: auto; flex-wrap: nowrap; padding-bottom: 0.25rem; scrollbar-width: none; }
+      .om-tabs::-webkit-scrollbar { display: none; }
+      .om-tab { flex: none; width: auto; }
+      .om-tab .om-tab-sub, .om-tab .om-tab-desc { display: none !important; }
+      .om-tab.is-active {
+        align-items: center;
+        border-color: rgba(255, 255, 255, 0.45);
+        box-shadow: var(--om-glass-glow), 0 0 0 2px rgba(255, 255, 255, 0.5);
+      }
+      .om-panel-summary {
+        display: block;
+        padding: 1.25rem;
+      }
+      .om-panel-summary b { display: block; font-size: 1rem; margin-bottom: 0.35rem; color: #ffffff; }
+      .om-panel-summary p { margin: 0; font-size: 0.88rem; color: rgba(255, 255, 255, 0.75); line-height: 1.5; }
+      .om-res-grid { grid-template-columns: 1fr; }
+      .om-ed-work { grid-template-columns: 1fr; }
+    }
+  </style>
+
+  <div class="om-head">
+    <h2>Why OpenMotion?</h2>
+    <p>Style rules, references, fidelity, editing, and your own agent in OpenMotion.</p>
+  </div>
+
+  <div class="om-layout">
+    <div class="om-tabs" role="tablist" aria-label="Características de OpenMotion">
+      <button class="om-tab is-active flex w-full cursor-pointer items-center gap-3 rounded-xl border border-white/15 bg-white/10 p-3 text-left text-white backdrop-blur-sm transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2" role="tab" id="om-tab-motion" data-tab="motion" aria-selected="true" aria-controls="om-panel-motion">
+        <span class="om-tab-icon grid size-10 shrink-0 place-items-center rounded-lg bg-white/15 text-white" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/></svg>
+        </span>
+        <span class="om-tab-text">
+          <span class="om-tab-title whitespace-nowrap text-sm font-semibold text-white">Motion MD</span>
+          <span class="om-tab-sub text-xs text-white/60">A Style Your Agent Can Read.</span>
+          <span class="om-tab-desc">OpenMotion turns visual style, rhythm, layout, and asset use into rules your agent can follow.</span>
+        </span>
+      </button>
+
+      <button class="om-tab flex w-full cursor-pointer items-center gap-3 rounded-xl border border-white/15 bg-white/10 p-3 text-left text-white backdrop-blur-sm transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2" role="tab" id="om-tab-resources" data-tab="resources" aria-selected="false" aria-controls="om-panel-resources">
+        <span class="om-tab-icon grid size-10 shrink-0 place-items-center rounded-lg bg-white/15 text-white" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg>
+        </span>
+        <span class="om-tab-text">
+          <span class="om-tab-title whitespace-nowrap text-sm font-semibold text-white">Resources</span>
+          <span class="om-tab-sub text-xs text-white/60">100+ Brand Studies. 890+ Creative Resources.</span>
+          <span class="om-tab-desc">Remix brand-video studies, motion components, and editable templates from OpenMotion.</span>
+        </span>
+      </button>
+
+      <button class="om-tab flex w-full cursor-pointer items-center gap-3 rounded-xl border border-white/15 bg-white/10 p-3 text-left text-white backdrop-blur-sm transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2" role="tab" id="om-tab-quality" data-tab="quality" aria-selected="false" aria-controls="om-panel-quality">
+        <span class="om-tab-icon grid size-10 shrink-0 place-items-center rounded-lg bg-white/15 text-white" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3l1.7 5.3L18 10l-5.3 1.7L11 17l-1.7-5.3L4 10l5.3-1.7L11 3z"/><path d="M18 15l.9 2.1L21 18l-2.1.9L18 21l-.9-2.1L15 18l2.1-.9L18 15z"/></svg>
+        </span>
+        <span class="om-tab-text">
+          <span class="om-tab-title whitespace-nowrap text-sm font-semibold text-white">Quality</span>
+          <span class="om-tab-sub text-xs text-white/60">99% Reconstruction Fidelity.</span>
+          <span class="om-tab-desc">Use OpenMotion to recreate a reference's shots, timing, and transitions with your own brand.</span>
+        </span>
+      </button>
+
+      <button class="om-tab flex w-full cursor-pointer items-center gap-3 rounded-xl border border-white/15 bg-white/10 p-3 text-left text-white backdrop-blur-sm transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2" role="tab" id="om-tab-edit" data-tab="edit" aria-selected="false" aria-controls="om-panel-edit">
+        <span class="om-tab-icon grid size-10 shrink-0 place-items-center rounded-lg bg-white/15 text-white" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1L20 7l-3-3L5 16l-1 4z"/><path d="M14 6l3 3"/></svg>
+        </span>
+        <span class="om-tab-text">
+          <span class="om-tab-title whitespace-nowrap text-sm font-semibold text-white">Create &amp; Edit</span>
+          <span class="om-tab-sub text-xs text-white/60">Code Video with HTML. Fully Editable.</span>
+          <span class="om-tab-desc">Edit shots, timing, and media in OpenMotion with your agent or Studio, then export MP4.</span>
+        </span>
+      </button>
+
+      <button class="om-tab flex w-full cursor-pointer items-center gap-3 rounded-xl border border-white/15 bg-white/10 p-3 text-left text-white backdrop-blur-sm transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2" role="tab" id="om-tab-byoa" data-tab="byoa" aria-selected="false" aria-controls="om-panel-byoa">
+        <span class="om-tab-icon grid size-10 shrink-0 place-items-center rounded-lg bg-white/15 text-white" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8"/><path d="M16 5l2.5 2.5"/><path d="M13.5 7.5L16 10"/></svg>
+        </span>
+        <span class="om-tab-text">
+          <span class="om-tab-title whitespace-nowrap text-sm font-semibold text-white">BYOA &amp; BYOK</span>
+          <span class="om-tab-sub text-xs text-white/60">Your Agent. Your Keys. Your Studio.</span>
+          <span class="om-tab-desc">Run OpenMotion locally in your agent, with your own keys for image, video, music, and voice.</span>
+        </span>
+      </button>
+    </div>
+
+    <div class="om-preview">
+      <div class="om-panel-summary rounded-xl border border-white/15 bg-white/10 backdrop-blur-sm" aria-hidden="true">
+        <b>A Style Your Agent Can Read.</b>
+        <p>OpenMotion turns visual style, rhythm, layout, and asset use into rules your agent can follow.</p>
+      </div>
+
+      <div class="om-panel-card rounded-xl border border-white/15 bg-white/10 backdrop-blur-sm">
+        <!-- Panel 1: Motion MD -->
+        <section class="om-panel" role="tabpanel" id="om-panel-motion" aria-labelledby="om-tab-motion">
+          <div class="om-code-head">MOTION.md</div>
+          <ol class="om-code-list">
+            <li><span class="v">---</span></li>
+            <li><span class="k">name:</span> your-brand</li>
+            <li><span class="k">description:</span> A reusable creative description</li>
+            <li><span class="v">---</span></li>
+            <li>&nbsp;</li>
+            <li>## Visual Style</li>
+            <li>- Colors, type, shapes, and composition</li>
+            <li>&nbsp;</li>
+            <li>## Rhythm</li>
+            <li>- Pacing, transitions, and emphasis</li>
+            <li>&nbsp;</li>
+            <li>## Arrangement</li>
+            <li>- Scenes, sequence, and visual hierarchy</li>
+            <li>&nbsp;</li>
+            <li>## Assets</li>
+            <li>- Brand identity and source materials</li>
+          </ol>
+        </section>
+
+        <!-- Panel 2: Resources -->
+        <section class="om-panel" role="tabpanel" id="om-panel-resources" aria-labelledby="om-tab-resources" hidden>
+          <h3 class="om-panel-title">Start with references, then make them your own.</h3>
+          <div class="om-res-grid">
+            <div>
+              <div class="om-metric">
+                <span class="om-metric-num">100+</span>
+                <span class="om-badge">Brand Studies</span>
+              </div>
+              <div class="om-metric">
+                <span class="om-metric-num">890+</span>
+                <span class="om-badge">Creative Resources</span>
+              </div>
+            </div>
+            <div>
+              <div class="om-res-hero" aria-hidden="true"></div>
+              <div class="om-res-row">
+                <div class="om-icon-grid" aria-hidden="true">
+                  <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1.1 2h4.8c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg></span>
+                  <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4z"/></svg></span>
+                  <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-8-5.3-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.7-8 11-8 11z"/></svg></span>
+                  <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
+                  <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>
+                  <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12h8m-3-3 3 3-3 3"/></svg></span>
+                  <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1L20 7l-3-3L5 16l-1 4z"/><path d="M14 6l3 3"/></svg></span>
+                  <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="4"/><path d="M3 21c0-3.5 3-6 7-6s7 2.5 7 6"/><path d="M18 3l.9 2.1 2.1.3-1.5 1.5.4 2.2-1.9-1-1.9 1 .4-2.2L15 6.4l2.1-.3z"/></svg></span>
+                  <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg></span>
+                  <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/></svg></span>
+                  <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6"/></svg></span>
+                  <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13"/></svg></span>
+                  <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="3"/></svg></span>
+                  <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6"/><path d="M15 15l6 6"/></svg></span>
+                  <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4 4 0 0 1 0-8 5 5 0 0 1 9.6-1.4A4 4 0 0 1 17 18z"/></svg></span>
+                </div>
+                <div class="om-tech-card rounded-xl">
+                  <i class="om-tech-arc" aria-hidden="true"></i>
+                  <b>ISSUE ENTERS TRIAGE</b>
+                  <span>LOOP TRIGGER</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="om-res-foot">
+            <button class="om-cta" type="button">Explore Templates</button>
+          </div>
+        </section>
+
+        <!-- Panel 3: Quality -->
+        <section class="om-panel" role="tabpanel" id="om-panel-quality" aria-labelledby="om-tab-quality" hidden>
+          <h3 class="om-panel-title">Keep the motion. Make it yours.</h3>
+          <div class="om-q-labels"><span>Original</span><span>Recreated</span></div>
+          <div class="om-q-box rounded-xl">
+            <div class="om-q-col">
+              <div class="om-q-bar">opendesign-devs — zsh</div>
+              <div class="om-q-code">ello, world")</div>
+            </div>
+            <div class="om-q-col">
+              <div class="om-q-bar">opendesign-devs — zsh</div>
+              <div class="om-q-code">t("hello, world")</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Panel 4: Create & Edit -->
+        <section class="om-panel" role="tabpanel" id="om-panel-edit" aria-labelledby="om-tab-edit" hidden>
+          <h3 class="om-panel-title">Edit every shot. Export when ready.</h3>
+          <div class="om-editor rounded-xl">
+            <div class="om-ed-top">
+              <span class="om-ed-tab is-on">OpenDesign</span>
+              <span class="om-ed-tab">Template library</span>
+              <span class="om-ed-title">motion 产品介绍</span>
+              <button class="om-ed-export" type="button">Export</button>
+            </div>
+            <div class="om-ed-sub">
+              <span>Compositions</span><span>Assets</span><span>Catalog</span>
+              <span class="om-ed-pct">Preview&nbsp;&nbsp;100%</span>
+            </div>
+            <div class="om-ed-work">
+              <div class="om-ed-side">
+                <div class="om-ed-search">Search assets...</div>
+                <button class="om-ed-import" type="button">+ Import</button>
+                <div class="om-ed-filters">
+                  <span class="om-ed-filter is-on">All</span>
+                  <span class="om-ed-filter">Video 1</span>
+                </div>
+                <div class="om-ed-thumb" aria-hidden="true"></div>
+                <span class="om-ed-file">20260302-202223.mp4</span>
+              </div>
+              <div class="om-ed-stage">
+                <h4>Let's create Motion</h4>
+                <div class="om-ed-card rounded-xl">
+                  <b>OB-4 magic radio</b>
+                  <span>make it a launch fi</span>
+                </div>
+                <span class="om-ed-cursor" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 2l16 8-7 2-2 7z"/></svg>
+                </span>
+              </div>
+            </div>
+            <div class="om-ed-time">
+              <span>00:02 / 00:10</span>
+              <button class="om-ed-play" type="button" aria-label="Reproducir">
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg>
+              </button>
+              <span>0.5x</span>
+              <div class="om-ed-track" aria-hidden="true">
+                <span class="om-ed-marker"></span>
+                <span class="om-ed-drop">Drop media here</span>
+              </div>
+            </div>
+            <div class="om-ed-scale" aria-hidden="true">
+              <span>00:00</span><span>00:05</span><span>00:10</span><span>00:15</span><span>00:20</span>
+            </div>
+          </div>
+          <p class="om-panel-foot">Preview, timeline, and inspector in one place.</p>
+        </section>
+
+        <!-- Panel 5: BYOA & BYOK -->
+        <section class="om-panel" role="tabpanel" id="om-panel-byoa" aria-labelledby="om-tab-byoa" hidden>
+          <h3 class="om-panel-title">Local. Free. Open source.</h3>
+          <span class="om-badge om-bya-label">Bring Your Own Agent</span>
+          <div class="om-agents">
+            <div class="om-agent rounded-xl">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10l3 2-3 2M13 14h4"/></svg>
+              Codex
+            </div>
+            <div class="om-agent rounded-xl">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M5 8l14 8M19 8L5 16"/></svg>
+              Claude Code
+            </div>
+            <div class="om-agent rounded-xl">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3v5M15 3v5M7 8h10v3a5 5 0 0 1-10 0zM12 16v5"/></svg>
+              DeepSeek Harness
+            </div>
+            <div class="om-agent rounded-xl">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V6a2 2 0 0 1 6 0v2"/></svg>
+              WorkBuddy
+            </div>
+          </div>
+          <span class="om-badge om-bya-label">Bring Your Own Keys</span>
+          <div class="om-env-card rounded-xl">
+            <div class="om-env-head">
+              <b>.env</b>
+              <span class="om-env-lock">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+                Stored locally
+              </span>
+            </div>
+            <div class="om-env-body">
+              <div class="om-env-row"><span class="n">1</span><span class="key">IMAGE_API_KEY</span><span>=</span><span class="val">sk-••••••••••3f2a</span></div>
+              <div class="om-env-row"><span class="n">2</span><span class="key">VIDEO_API_KEY</span><span>=</span><span class="val">sk-••••••••••91bc</span></div>
+              <div class="om-env-row"><span class="n">3</span><span class="key">MUSIC_API_KEY</span><span>=</span><span class="val">sk-••••••••••7d04</span></div>
+              <div class="om-env-row"><span class="n">4</span><span class="key">VOICE_API_KEY</span><span>=</span><span class="val">sk-••••••••••c8e1</span></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const root = document.querySelector('.om');
+    const tabs = Array.from(root.querySelectorAll('[role="tab"]'));
+    const panels = Array.from(root.querySelectorAll('[role="tabpanel"]'));
+    const summary = root.querySelector('.om-panel-summary');
+    const summaryTitle = summary.querySelector('b');
+    const summaryDesc = summary.querySelector('p');
+
+    function activate(tab) {
+      tabs.forEach((t) => {
+        const on = t === tab;
+        t.classList.toggle('is-active', on);
+        t.setAttribute('aria-selected', String(on));
+      });
+      panels.forEach((p) => {
+        const on = p.id === tab.getAttribute('aria-controls');
+        p.hidden = !on;
+        if (on) {
+          p.classList.remove('om-anim');
+          void p.offsetWidth;
+          p.classList.add('om-anim');
+        }
+      });
+      summaryTitle.textContent = tab.querySelector('.om-tab-sub').textContent;
+      summaryDesc.textContent = tab.querySelector('.om-tab-desc').textContent;
+    }
+
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => activate(tab));
+      tab.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+          e.preventDefault();
+          const next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+          next.focus();
+          activate(next);
+        }
+      });
+    });
+  </script>
+</section>

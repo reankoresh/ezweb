@@ -1,0 +1,122 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+
+const plans = [
+  {
+    name: 'Esencial',
+    price: 'Desde $2,990 MXN/mes',
+    tagline: 'Para negocios que están empezando.',
+    features: [
+      'Contenido con IA (10 publicaciones/mes)',
+      'Programación en Facebook',
+      'Reporte mensual de resultados',
+      'Soporte por correo electrónico',
+    ],
+    cta: 'Solicitar cotización',
+  },
+  {
+    name: 'Pro',
+    price: 'Desde $5,990 MXN/mes',
+    tagline: 'Para negocios que están creciendo.',
+    featured: true,
+    features: [
+      'Todo en Esencial',
+      'WhatsApp Business integrado',
+      'Calendario con Google Calendar',
+      'Soporte prioritario',
+      'Reporte quincenal',
+    ],
+    cta: 'Solicitar cotización',
+  },
+  {
+    name: 'Empresa',
+    price: 'Consultado',
+    tagline: 'Para operaciones más grandes.',
+    features: [
+      'Multicanal (Facebook, WhatsApp, más)',
+      'Acompañamiento dedicado',
+      'Estrategia a medida',
+      'Analítica avanzada',
+      'Reuniones semanales',
+    ],
+    cta: 'Agendar llamada',
+  },
+];
+---
+
+<BaseLayout title="Planes y precios" description="Planes de marketing con IA adaptados a cada etapa de tu negocio. Todos incluyen garantía de 30 días.">
+  <PageHero
+    title="Planes que se ajustan a tu negocio"
+    description="Elige el plan que se ajusta a la etapa de tu marca. Todos incluyen garantía de 30 días: si no ves resultados, continuamos gratis hasta que lo hagan."
+  />
+
+  <section class="container-site py-16">
+    <div class="mt-10 grid gap-6 md:grid-cols-3">
+      {plans.map((plan) => (
+        <div class="flex flex-col border border-slate-200 rounded-lg p-6 dark:border-slate-800">
+          <h2 class="text-lg font-bold tracking-tight text-slate-900 dark:text-white">{plan.name}</h2>
+          <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">{plan.tagline}</p>
+          <p class="mt-4 text-2xl font-extrabold tracking-tight text-brand-600 dark:text-brand-400">{plan.price}</p>
+          <ul class="mt-5 flex-1 space-y-2">
+            {plan.features.map((feature) => (
+              <li class="flex items-center gap-2 text-sm text-slate-700 dark:text-slate-300">
+                <span class="grid size-5 place-items-center rounded-full bg-brand-100 text-brand-600 dark:bg-brand-800 dark:text-brand-300">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M5 12l5 5L20 7" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </span>
+                {feature}
+              </li>
+            ))}
+          </ul>
+          <a href="/contacto" class="btn-primary mt-6 w-full">{plan.cta}</a>
+        </div>
+      ))}
+    </div>
+
+    <div class="mt-16 border-t border-slate-200 pt-8 dark:border-slate-800">
+      <h2 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">Qué incluyen las opciones</h2>
+      <ul class="mt-5 grid gap-3 sm:grid-cols-2">
+        <li class="flex items-center gap-2 text-sm text-slate-700 dark:text-slate-300">
+          <span class="grid size-5 place-items-center rounded-full bg-brand-100 text-brand-600 dark:bg-brand-800 dark:text-brand-300">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M5 12l5 5L20 7" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+          Garantía de 30 días o continuamos gratis
+        </li>
+        <li class="flex items-center gap-2 text-sm text-slate-700 dark:text-slate-300">
+          <span class="grid size-5 place-items-center rounded-full bg-brand-100 text-brand-600 dark:bg-brand-800 dark:text-brand-300">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M5 12l5 5L20 7" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+          Acceso al panel de control
+        </li>
+        <li class="flex items-center gap-2 text-sm text-slate-700 dark:text-slate-300">
+          <span class="grid size-5 place-items-center rounded-full bg-brand-100 text-brand-600 dark:bg-brand-800 dark:text-brand-300">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M5 12l5 5L20 7" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+          Transparencia total: sabes qué se publica y cuándo
+        </li>
+        <li class="flex items-center gap-2 text-sm text-slate-700 dark:text-slate-300">
+          <span class="grid size-5 place-items-center rounded-full bg-brand-100 text-brand-600 dark:bg-brand-800 dark:text-brand-300">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M5 12l5 5L20 7" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+          Soporte real, no un chatbot
+        </li>
+      </ul>
+    </div>
+
+    <div class="mt-16 text-center">
+      <h2 class="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">¿No sabes cuál plan te conviene?</h2>
+      <p class="mt-3 text-slate-600 dark:text-slate-400">Cuéntanos tu objetivo y te recomendamos el plan que mejor se ajusta.</p>
+      <a href="/contacto" class="btn-primary mt-6 px-6 py-3 text-base">Solicitar consulta</a>
+    </div>
+  </section>
+</BaseLayout>

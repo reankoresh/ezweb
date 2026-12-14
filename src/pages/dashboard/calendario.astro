@@ -1,0 +1,16 @@
+---
+import DashboardLayout from '../../layouts/DashboardLayout.astro';
+import CalendarView from '../../components/react/dashboard/CalendarView';
+import { loadGoogleCredentials } from '../../lib/integrations/google-calendar';
+
+let googleConfigured = false;
+try {
+  googleConfigured = Boolean(loadGoogleCredentials());
+} catch {
+  googleConfigured = false;
+}
+---
+
+<DashboardLayout title="Calendario de publicación">
+  <CalendarView client:load googleConfigured={googleConfigured} />
+</DashboardLayout>
